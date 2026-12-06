@@ -2,37 +2,28 @@
 
 ## Current phase
 
-Phase 0 — Scaffold (reviewed, ready to merge once CI is green).
+Phase 1 — Volve daily ingestion complete.
 
 ## Last task done
 
 - Date — 2026-12-06
-- Agent — Claude Code
-- Summary — Reviewed Codex's Phase 0 scaffold against AGENTS.md and fixed the important gaps on
-  `phase-0-scaffold`:
-  - CI now runs `ruff check`, `ruff format --check`, `mypy` and `pytest` (AGENTS.md asks for
-    lint + type-check + tests; format and type-check were missing).
-  - `pyproject.toml`: explicit ruff rule set (E, W, F, I, B, UP; line length 100) and a gradual
-    `[tool.mypy]` config so both agents are held to the same rules.
-  - `.pre-commit-config.yaml`: added `pre-commit-hooks` (large-file guard at 500 KB, YAML/TOML
-    checks, merge-conflict markers, whitespace/EOF) and `ruff --fix`.
-  - `.gitignore`: covers DuckDB files, Parquet, MLflow artifacts/SQLite backend, `.env.*`,
-    build outputs, coverage and notebook checkpoints, so data cannot be committed by accident.
-  - Verified locally: ruff, ruff format, mypy, pytest and `pre-commit run --all-files` all pass.
+- Agent — OpenAI Codex
+- Summary — Inspected the Volve workbook and ingested 15,634 unique well-days into
+  `volve_daily_production` in the local DuckDB database. Preserved daily well types and
+  zero-hour records, nullified invalid measurements, and documented source attribution and
+  the ingestion command. Ruff, mypy and pytest passed on Windows (3 tests).
 
-Previous task — 2026-12-06, OpenAI Codex: created the source layout, editable package, tooling,
-smoke test and GitHub Actions workflow.
+Previous task — 2026-12-06, Claude Code and OpenAI Codex: scaffolded and reviewed the project
+tooling. Phase 0 was merged into `main`.
 
-## Open issues (minor, not blocking Phase 0)
+## Open issues
 
-- No runtime dependencies declared yet in `pyproject.toml`; add them with Phase 1 (pandas, numpy,
-  scipy, duckdb, ...).
-- CI runs twice on PR branches (`push` + `pull_request` without branch filter) and has no pip cache.
-- Smoke test only imports `eghub`; real tests arrive with Phase 1.
-- `.gitattributes` forces LF everywhere; revisit if `.bat`/`.cmd` scripts are added.
-- `pyproject.toml` lacks authors/licence metadata.
+- The source reports positive volumes on 34 zero-hour well-days. Define how to handle those
+  records before calculating operating-day rates for decline analysis.
+- CI runs on both push and pull request and has no pip cache.
+- `pyproject.toml` lacks author and licence metadata.
 
 ## Next step
 
-Owner: check CI on `phase-0-scaffold`, open/merge the PR into `main`. Then start Phase 1
-(Volve production ingestion into DuckDB) on a new branch `phase-1-decline-curves`.
+Review the ingestion change, then use the producer well records to prepare the Arps
+decline-curve inputs and backtest splits.

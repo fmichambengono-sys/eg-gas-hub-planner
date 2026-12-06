@@ -29,10 +29,29 @@ This project answers three questions:
 
 ## Data & assumptions
 
-- **Volve** production data is provided by Equinor under its open data licence.
 - No public field-level production series exist for Equatorial Guinea. Field profiles are
   **scenario-based**: every parameter in `config/fields.yaml` is either linked to a public source or
   explicitly flagged as an assumption. Results are illustrative, not official forecasts.
+
+## Data sources
+
+Volve daily production and injection data were released by **Equinor and the former Volve licence
+partners** under the [Equinor Open Data Licence](https://www.equinor.com/content/dam/statoil/documents/what-we-do/Equinor-HRS-Terms-and-conditions-for-licence-to-data-Volve.pdf).
+See [Equinor's Volve data release](https://www.equinor.com/energy/volve-data-sharing) and the
+[workbook redistribution by ser-arthur](https://github.com/ser-arthur/volve-field-data-analysis).
+
+Save the redistributed `oilwell_production_data.xlsx` as `data/raw/volve_production_data.xlsx`.
+From the repository root, run:
+
+```powershell
+python -m eghub.ingest.volve
+```
+
+The command reads `Daily Production Data` and refreshes only the `volve_daily_production` table
+in `data/processed/eghub.duckdb`. It uses the source wellbore name and daily `WELL_TYPE`
+(`OP` for oil production and `WI` for water injection). Volumes are daily totals in standard
+cubic metres (Sm³). Invalid measurements become SQL `NULL`. Zero-hour days retain their recorded
+volumes. Both the original workbook and the local database are Git-ignored.
 
 ## Tech stack
 
