@@ -41,22 +41,25 @@ Python · pandas · scipy · LightGBM · DuckDB · MLflow · FastAPI · Streamli
 ## Quickstart (Windows / PowerShell)
 
 ```powershell
-git clone https://github.com/<your-user>/eg-gas-hub-planner.git
+git clone https://github.com/fmichambengono-sys/eg-gas-hub-planner.git
 cd eg-gas-hub-planner
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+python -m pip install -e ".[dev]"
+ruff check .
 pytest
 ```
 
 ## Roadmap
 
-- [ ] Phase 0 — Scaffold, CI
+- [x] Phase 0 — Scaffold, CI
 - [ ] Phase 1 — Decline curves on Volve
 - [ ] Phase 2 — Punta Europa feed-gas model
 - [ ] Phase 3 — Economics & Monte Carlo
 - [ ] Phase 4 — API, dashboard, Docker, deployment
 - [ ] Phase 5 — Second train vs FLNG analysis, final write-up
+
+See [the shared status log](docs/STATUS.md) for the latest handoff.
 
 ## Disclaimer
 
