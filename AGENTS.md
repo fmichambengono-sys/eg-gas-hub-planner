@@ -115,6 +115,10 @@ Done when: `docker compose up` runs everything locally and a public demo link ex
 - No secrets in code. Config via YAML + environment variables.
 - Small, focused commits with clear messages (Conventional Commits style).
 
+## Shared status
+
+After every task, update docs/STATUS.md.
+
 ## What NOT to do
 
 - Do not fabricate production numbers, capacities or prices without a source or an `assumption` flag.
