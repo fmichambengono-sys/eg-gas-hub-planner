@@ -66,5 +66,5 @@ public sources. Results are illustrative scenarios, not official forecasts or in
 
 ## Author
 
-Daniel — Data Science, Big Data & AI engineering student (ENSA Tétouan).
+Fermin Daniel Micha — Data Science, Big Data & AI engineering student (ENSA Tétouan).
 Focus: data & AI for the energy sector in the Gulf of Guinea.
